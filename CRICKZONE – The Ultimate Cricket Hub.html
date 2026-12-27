@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CRICKZONE – The Ultimate Cricket Hub</title>
+<meta name="claude:search" content="CRICKZONE is a cricket score website with sample matches, scorecards, schedule, results, points tables, teams, players and news. Visitors browse, search and filter in a navy, blue and orange design.">
+<style>
+:root{--bg:#07112b;--card:#101f45;--line:#24386d;--ink:#eef3ff;--mute:#9db0dc;--blue:#2f8bff;--or:#ff8a1f;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:dark}
+*{box-sizing:inherit;margin:0}body{background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif}a{color:inherit;text-decoration:none}
+header{position:sticky;top:env(safe-area-inset-top,0);z-index:9;background:#0a1738;border-bottom:3px solid var(--or);display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 4vw}
+.logo{font:italic 900 24px system-ui;margin-right:auto}.logo b{color:var(--or)}nav{display:flex;flex-wrap:wrap}nav a{padding:6px 9px;border-radius:6px}nav a:hover,nav a.on{background:var(--blue)}
+input,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 12px}button{cursor:pointer}button.on{background:var(--or);color:#07112b;font-weight:700}#menu{display:none}
+main{max-width:1150px;margin:auto;padding:20px 4vw 50px;animation:in .3s}@keyframes in{from{opacity:0}}
+h1{font-size:28px;margin-bottom:4px}h2{margin:28px 0 12px;border-left:5px solid var(--or);padding-left:10px;font-size:20px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;transition:.2s}a.card:hover{transform:translateY(-3px);border-color:var(--blue)}
+.hero{background:linear-gradient(120deg,#123a8c,#101f45 60%,#6b3512);padding:26px;font-size:18px}.hero .score{font-size:30px}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0}.score{margin-left:auto;font-weight:800}small,.mute{color:var(--mute)}.st{color:var(--or);font-weight:600}
+.badge{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;font-size:11px;font-weight:800;border:2px solid #fff6;flex:none;color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;margin-bottom:14px}td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}th{color:var(--mute)}
+.ball{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--line);margin-right:6px;font-weight:700}.b4{background:var(--blue)}.b6{background:var(--or);color:#07112b}
+.note{background:#3a2710;border:1px solid var(--or);border-radius:8px;padding:8px 12px;margin-bottom:16px}
+.spin{width:40px;height:40px;margin:80px auto;border:4px solid var(--line);border-top-color:var(--or);border-radius:50%;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(1turn)}}
+footer{text-align:center;padding:20px;color:var(--mute)}
+@media(max-width:860px){#menu{display:block}nav{display:none;width:100%;flex-direction:column}nav.open{display:flex}header input{width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><a class="logo" href="#home">CRICK<b>ZONE</b></a><button id="menu" aria-label="Menu" aria-expanded="false">☰</button><nav id="nav"></nav><input id="q" type="search" placeholder="Search teams, players, news" aria-label="Search"></header>
+<main id="app"><div class="spin" role="status" aria-label="Loading"></div></main><footer>CRICKZONE – The Ultimate Cricket Hub</footer>
+<script>
+const T={IND:['India','#1763d6'],AUS:['Australia','#a67c00'],ENG:['England','#b3243b'],SA:['South Africa','#08784a'],NZ:['New Zealand','#222'],PAK:['Pakistan','#0b5d3b'],MI:['Mumbai Indians','#0a4f9e'],CSK:['Chennai Super Kings','#96700a']};
+const F='Arav Ben Cal Dev Eli Faiz Gus Hari Ivan Jai Kian'.split(' '),L={IND:'Rao',AUS:'Carter',ENG:'Hale',SA:'Botha',NZ:'Reid',PAK:'Khan',MI:'Shetty',CSK:'Iyer'};
+const squad=t=>F.map((f,i)=>({n:f+' '+L[t],t,r:i<5?'Batter':i==5?'Wicketkeeper':i<8?'All-rounder':'Bowler',i}));
+const P=Object.keys(T).flatMap(squad);
+// id,state,format,category,teamA,teamB,[runs,wkts,balls]x2,status,venue,date
+const M=[
+[1,'live','T20','International','AUS','IND',[186,6,120],[142,4,93],'India need 45 runs in 27 balls','Harbour Oval','27 Dec 2026'],
+[2,'live','Test','International','SA','ENG',[312,10,582],[148,3,276],'Day 2: England trail by 164 runs','Cape Ground','26–30 Dec 2026'],
+[3,'upcoming','ODI','International','NZ','PAK',0,0,'Starts 06:30 IST','Lakeside Park','29 Dec 2026'],
+[4,'upcoming','T20','IPL','MI','CSK',0,0,'Starts 19:30 IST','Coastal Stadium','28 Mar 2027'],
+[5,'result','ODI','International','IND','NZ',[287,7,300],[251,10,283],'India won by 36 runs','Central Stadium','22 Dec 2026'],
+[6,'result','T20','IPL','CSK','MI',[171,8,120],[172,5,116],'Mumbai Indians won by 5 wickets','Temple City Ground','24 May 2026'],
+[7,'result','Test','International','PAK','AUS',[264,10,510],[265,4,468],'Australia won by 6 wickets (sample two-innings summary)','Northern Ground','14–18 Dec 2026']
+].map(a=>Object.fromEntries('id s f c a b x y st v d'.split(' ').map((k,i)=>[k,a[i]])));
+const N=[['India set up a tense chase','Match','With 45 needed from 27 balls, the set pair hold the key at Harbour Oval.'],['England reply steadily on day two','Test','Three wickets down, England still trail by 164 with the new ball ahead.'],['New Zealand weigh up their attack','ODI','A green surface at Lakeside Park may tempt an extra seamer against Pakistan.'],['Mumbai and Chennai to open the season','IPL','The old rivals meet at Coastal Stadium in this sample fixture.']];
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cat='All',tab='Live',pt='T20',q='',api=[],last='';
+const badge=t=>`<span class="badge" style="background:${T[t][1]}">${t}</span>`,ov=b=>Math.floor(b/6)+(b%6?'.'+b%6:''),rr=(r,b)=>(r*6/b).toFixed(2),sc=x=>x?`${x[0]}${x[1]<10?'/'+x[1]:''} <small>(${ov(x[2])})</small>`:'';
+const card=(m,big)=>`<a class="card ${big?'hero':''}" href="#match-${m.id}"><small>${m.s=='live'?'🔴 Live (sample)':m.s} · ${m.f} · ${m.c} · ${m.d}</small>${[['a','x'],['b','y']].map(([t,s])=>`<div class="row">${badge(m[t])}<span>${T[m[t]][0]}</span><span class="score">${sc(m[s])}</span></div>`).join('')}<div class="st">${m.st}</div><small>${m.v}</small></a>`;
+const empty=t=>`<div class="card">${t} <a class="st" href="#home">Go to home</a></div>`;
+const grid=a=>a.length?`<div class="grid">${a.map(m=>card(m)).join('')}</div>`:empty('No matches fit this filter. Try another category.');
+const chips=(a,cur,k)=>`<div class="chips">${a.map(v=>`<button class="${v==cur?'on':''}" data-k="${k}" data-v="${v}">${v}</button>`).join('')}</div>`;
+const filt=()=>chips(['All','International','IPL','T20','ODI','Test'],cat,'cat'),list=s=>M.filter(m=>(!s||m.s==s)&&(cat=='All'||m.c==cat||m.f==cat));
+const table=(h,r)=>`<div class="wrap"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const ava=p=>`<svg width="56" height="56" viewBox="0 0 56 56" role="img" aria-label="${p.n}"><circle cx="28" cy="28" r="28" fill="${T[p.t][1]}"/><circle cx="28" cy="21" r="10" fill="#fff9"/><path d="M10 49q18-32 36 0" fill="#fff9"/></svg>`;
+const players=a=>a.length?`<div class="grid">${a.map(p=>`<a class="card row" href="#team-${p.t}">${ava(p)}<span><b>${p.n}</b><br><small>${p.r}, ${T[p.t][0]}</small></span></a>`).join('')}</div>`:empty('No players found.');
+const news=a=>a.length?`<div class="grid">${a.map(n=>`<a class="card" href="#news-${N.indexOf(n)}"><small class="st">${n[1]}</small><h3>${n[0]}</h3><p class="mute">${n[2]}</p></a>`).join('')}</div>`:empty('No stories found.');
+const teams=a=>`<div class="grid">${a.map(t=>`<a class="card row" href="#team-${t}">${badge(t)}<b>${T[t][0]}</b></a>`).join('')}</div>`;
+const feed=()=>api.length?`<h2>Live feed from CricketData.org</h2><div class="grid">${api.map(m=>`<div class="card"><b>${esc(m.name)}</b>${(m.score||[]).map(s=>`<div class="row"><small>${esc(s.inning)}</small><span class="score">${+s.r}/${+s.w} (${+s.o})</span></div>`).join('')}<div class="st">${esc(m.status)}</div><small>${esc(m.venue)}</small></div>`).join('')}</div>`:'';
+// Scorecard builder: totals always add up to the innings score
+function innings(t,o,[R,W,B]){const s=squad(t),n=Math.min(11,W<10?W+2:11),ex=Math.min(9,R%10+3),split=(v,w)=>{const sum=w.reduce((a,b)=>a+b);let left=v;return w.map((x,i)=>{const p=i==w.length-1?left:Math.floor(v*x/sum);left-=p;return p})};
+const w=[7,9,6,8,5,6,4,3,2,2,1].slice(0,n),runs=split(R-ex,w),balls=split(B,w),bw=squad(o).slice(6),bb=split(B,[1,1,1,1,1]),br=split(R,[9,11,8,12,10]),wk=[0,0,0,0,0];
+const bat=s.slice(0,n).map((p,i)=>{let how='not out';if(i<W){const k=i%5;wk[k]++;how=(i%2?'c & b ':'b ')+bw[k].n}return[p.n,how,runs[i],balls[i],Math.floor(runs[i]/9),Math.floor(runs[i]/22),balls[i]?(runs[i]*100/balls[i]).toFixed(1):'0.0']});
+let tot=0;const fow=Array.from({length:W},(_,i)=>{tot+=runs[i];return[`${i+1}. ${s[i].n}`,`${tot+Math.floor(ex*(i+1)/n)}/${i+1}`]});
+return{bat,fow,ex,bowl:bw.map((p,i)=>[p.n,ov(bb[i]),br[i],wk[i],bb[i]?rr(br[i],bb[i]):'-'])}}
+const BALLS=['1','4','0','1','2','6'];
+function livePanel(m){const y=m.y,i=innings(m.b,m.a,y),cur=i.bat.filter(r=>r[1]=='not out'),need=m.x[0]+1-y[0];
+return`<div class="grid"><div class="card"><b>Chase</b><p>CRR ${rr(y[0],y[2])}</p>${m.f=='T20'?`<p>Target ${m.x[0]+1}</p><p>Required rate ${rr(need,120-y[2])}</p>`:`<p>No target yet (first innings of each side)</p>`}<p class="st">${m.st}</p></div>
+<div class="card"><b>At the crease</b>${cur.map(r=>`<p>${r[0]}: ${r[2]} (${r[3]})</p>`).join('')}<p class="mute">Bowling: ${i.bowl[4][0]} ${i.bowl[4][3]}/${i.bowl[4][2]} (${i.bowl[4][1]})</p></div>
+<div class="card"><b>Last 6 balls</b><p>${BALLS.map(b=>`<span class="ball b${b}">${b}</span>`).join('')}</p></div></div>`}
+function match(id){const m=M.find(x=>x.id==id);if(!m)return empty('Match not found.');
+const tabs=m.s=='upcoming'?['Playing XI','Info']:[...(m.s=='live'?['Live']:[]),'Scorecard','Commentary','Playing XI','Info'];if(!tabs.includes(tab))tab=tabs[0];
+let h='';if(tab=='Live')h=livePanel(m);
+if(tab=='Scorecard')h=[[m.a,m.b,m.x],[m.b,m.a,m.y]].map(([t,o,s])=>{const i=innings(t,o,s);return`<h2>${T[t][0]} ${sc(s)}</h2>${table(['Batter','Dismissal','R','B','4s','6s','SR'],i.bat)}<p>Extras: ${i.ex}</p><h3>Bowling</h3>${table(['Bowler','O','R','W','Econ'],i.bowl)}<h3>Fall of wickets</h3>${i.fow.length?table(['Wicket','Score'],i.fow):'<p>None</p>'}`}).join('');
+if(tab=='Commentary')h=(m.s=='live'?BALLS.map((b,k)=>[ov(m.y[2]-k),[...BALLS].reverse()[k]]).map(([o,b])=>`<div class="card row"><b>${o}</b><span class="ball b${b}">${b}</span>${{0:'Dot ball, defended.',1:'Worked away for a single.',2:'Placed in the gap, they come back for two.',4:'Driven through cover for four!',6:'Launched over long-on for six!'}[b]}</div>`).join(''):`<div class="card">${m.st}. A composed finish at ${m.v}.</div>`);
+if(tab=='Playing XI')h=`<div class="grid">${[m.a,m.b].map(t=>`<div class="card"><h3>${T[t][0]}</h3>${squad(t).map(p=>`<p>${p.n} <small>${p.r}</small></p>`).join('')}</div>`).join('')}</div>`;
+if(tab=='Info')h=table(['Detail','Value'],[['Format',m.f],['Category',m.c],['Venue',m.v],['Date',m.d],['Status',m.st]]);
+return card(m,1)+chips(tabs,tab,'tab')+h}
+const points=()=>{const d=pt=='T20'?[['CSK',10,7,3,.64],['MI',10,6,4,.31]]:[['IND',8,6,2,.91],['AUS',8,5,3,.55],['SA',8,4,4,.02],['ENG',8,4,4,-.11],['NZ',8,3,5,-.38],['PAK',8,2,6,-.99]];return chips(['T20','ODI'],pt,'pt')+table(['Team','P','W','L','NRR','Pts'],d.map(([t,p,w,l,n])=>[`<a href="#team-${t}">${T[t][0]}</a>`,p,w,l,n.toFixed(2),w*2]))};
+function view(r,a){const h=t=>`<h1>${t}</h1>`;
+if(r=='match')return match(a);
+if(r=='live')return h('Live scores')+feed()+filt()+grid(list('live'));
+if(r=='schedule')return h('Schedule')+filt()+grid(list('upcoming'));
+if(r=='results')return h('Recent results')+filt()+grid(list('result'));
+if(r=='points')return h('Points table')+points();
+if(r=='teams')return h('Teams')+teams(Object.keys(T));
+if(r=='team')return T[a]?h(T[a][0])+players(squad(a))+'<h2>Matches</h2>'+grid(M.filter(m=>m.a==a||m.b==a)):empty('Team not found.');
+if(r=='players')return h('Players')+players(P);
+if(r=='news')return N[a]?h(N[a][0])+`<p>${N[a][2]}</p><p class="mute">Sample story for demonstration.</p><p><a class="st" href="#news">Back to news</a></p>`:h('Cricket news')+news(N);
+if(r=='search'){const f=s=>s.toLowerCase().includes(q),ms=M.filter(m=>f([T[m.a][0],T[m.b][0],m.v,m.f,m.c].join(' '))),ts=Object.keys(T).filter(t=>f(T[t][0]));return h('Search results')+'<h2>Matches</h2>'+grid(ms)+'<h2>Teams</h2>'+(ts.length?teams(ts):empty('No teams found.'))+'<h2>Players</h2>'+players(P.filter(p=>f(p.n)))+'<h2>News</h2>'+news(N.filter(n=>f(n.join(' '))))}
+const l=list().filter(m=>m.s=='live');
+return h('The ultimate cricket hub')+filt()+(l[0]?card(l[0],1):empty('No live match in this category.'))+feed()+`<h2>Live matches</h2>${grid(l)}<h2>Upcoming matches</h2>${grid(list('upcoming'))}<h2>Recent results</h2>${grid(list('result'))}<h2>Latest cricket news</h2>${news(N)}<h2>Trending players</h2>${players([P[0],P[12],P[24],P[36]])}`}
+const PAGES={home:'Home',live:'Live Scores',schedule:'Schedule',results:'Results',points:'Points Table',teams:'Teams',players:'Players',news:'Cricket News'};
+function render(){const[r,a]=(location.hash.slice(1)||'home').split('-');if(r+a!=last){if(r=='match')tab='Live';last=r+a;window.scrollTo&&scrollTo(0,0)}
+$('#nav').innerHTML=Object.entries(PAGES).map(([k,v])=>`<a href="#${k}" class="${k==r?'on':''}">${v}</a>`).join('');
+$('#app').innerHTML=(api.length?'':'<div class="note">Sample data, not real-time: the scores, players and news here are invented for demonstration.</div>')+view(r,a)}
+addEventListener('hashchange',()=>{$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded',false);render()});
+$('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('#nav').classList.toggle('open'));
+$('#app').onclick=e=>{const d=e.target.dataset;if(!d||!d.k)return;if(d.k=='cat')cat=d.v;if(d.k=='tab')tab=d.v;if(d.k=='pt')pt=d.v;render()};
+$('#q').oninput=e=>{q=e.target.value.trim().toLowerCase();const h=q?'#search':'#home';if(location.hash!=h)location.hash=h;else render()};
+async function load(){try{const r=await fetch('api/live'),j=await r.json();api=Array.isArray(j.data)?j.data:[]}catch(e){api=[]}render()}
+load();setInterval(()=>api.length&&load(),900000);
+</script></body></html>
